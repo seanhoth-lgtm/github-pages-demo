@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Pages Demo • seanhoth-lgtm</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: #e0e0e0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 48px 40px;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 60%);
+      animation: pulse 8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #6366f1, #8b5cf6);
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #fff, #a5b4fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+    }
+
+    .subtitle {
+      color: #94a3b8;
+      font-size: 1.05rem;
+      margin-bottom: 36px;
+      line-height: 1.5;
+      position: relative;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 500;
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      background: #34d399;
+      border-radius: 50%;
+      animation: blink 1.5s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .info {
+      display: grid;
+      gap: 12px;
+      text-align: left;
+      position: relative;
+    }
+
+    .info-item {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .info-item span:first-child {
+      color: #94a3b8;
+    }
+
+    .info-item span:last-child {
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+
+    .footer {
+      margin-top: 36px;
+      font-size: 0.85rem;
+      color: #64748b;
+      position: relative;
+    }
+
+    .footer a {
+      color: #818cf8;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">GITHUB PAGES LIVE</div>
+    <h1>Hello from Grok</h1>
+    <p class="subtitle">This is a live test page pushed directly to your GitHub repository.</p>
+
+    <div class="status">
+      <div class="dot"></div>
+      Connection successful • Page is live
+    </div>
+
+    <div class="info">
+      <div class="info-item">
+        <span>Repository</span>
+        <span>github-pages-demo</span>
+      </div>
+      <div class="info-item">
+        <span>File</span>
+        <span>demo.html</span>
+      </div>
+      <div class="info-item">
+        <span>Pushed by</span>
+        <span>Grok × GitHub</span>
+      </div>
+      <div class="info-item">
+        <span>Time</span>
+        <span>12 Dec 2026</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      Made for <a href="https://github.com/seanhoth-lgtm" target="_blank">seanhoth-lgtm</a>
+    </div>
+  </div>
+</body>
+</html>
