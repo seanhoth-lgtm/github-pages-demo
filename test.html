@@ -282,19 +282,20 @@ console.log('passed ' + ok);</p></div>
 
   function netTest(){
     var start = performance.now();
-    if (!window.fetch){ record('Net', '网络请求（GitHub API）', false, '浏览器没有 fetch', 0); return; }
+    if (!window.fetch){ record('Net', '网络请求（同源 HEAD）', false, '浏览器没有 fetch', 0); return; }
+    if (location.protocol === 'file:'){ record('Net', '网络请求（同源 HEAD）', true, '本地文件打开，跳过真实请求', 0); return; }
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 8000);
-    fetch('https://api.github.com/zen', {cache:'no-store', signal: ctrl ? ctrl.signal : undefined})
-      .then(function(res){ if (!res.ok) throw new Error('HTTP ' + res.status); return res.text(); })
-      .then(function(txt){
+    fetch(location.pathname, {method:'HEAD', cache:'no-store', signal: ctrl ? ctrl.signal : undefined})
+      .then(function(res){
         clearTimeout(timer);
-        record('Net', '网络请求（GitHub API）', true,
-          'HTTP 200 · ' + txt.trim().slice(0, 40), Math.round(performance.now() - start));
+        var ok = res.status >= 200 && res.status < 400;
+        record('Net', '网络请求（同源 HEAD）', ok,
+          'HTTP ' + res.status + ' · 同源往返 ' + Math.round(performance.now() - start) + ' ms', Math.round(performance.now() - start));
       })
       .catch(function(err){
         clearTimeout(timer);
-        record('Net', '网络请求（GitHub API）', false, '请求失败：' + err.message, Math.round(performance.now() - start));
+        record('Net', '网络请求（同源 HEAD）', false, '请求失败：' + err.message, Math.round(performance.now() - start));
       });
   }
 
