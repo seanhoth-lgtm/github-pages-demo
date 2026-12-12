@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Pages Demo — Interactive HTML Tool</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --success-bg: rgba(34, 197, 94, 0.16);
+      --success-text: #86efac;
+      --shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 66ch;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card p.desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: -0.4rem;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem;
+      font: inherit;
+      font-size: 0.95rem;
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+    }
+
+    .stat {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 0.7rem;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+
+    .stat span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    input[type="color"] {
+      width: 56px;
+      height: 56px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .swatch-preview {
+      flex: 1;
+      height: 56px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--border);
+    }
+
+    .copy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .copy-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 0.55rem 0.8rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+    }
+
+    .mini-btn {
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 0.32rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge"><span class="dot"></span> Live on GitHub Pages</span>
+      <button class="theme-btn" id="themeToggle" type="button">Switch to Dark Mode</button>
+    </header>
+
+    <section class="hero">
+      <h1>GitHub Pages HTML Demo</h1>
+      <p>
+        This is a single-file <code>index.html</code> hosted for free on GitHub Pages.
+        Anyone with this link can use interactive HTML tools directly in their browser—no installs or servers needed.
+      </p>
+    </section>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Text &amp; Word Counter</h2>
+        <p class="desc">Type or paste any text to count words, characters, and reading time instantly.</p>
+        <textarea id="textInput" placeholder="Try typing a sentence here...">Hello GitHub Pages! This interactive HTML page was published directly from my PC using Git and GitHub CLI.</textarea>
+        <div class="stats">
+          <div class="stat"><strong id="wordCount">0</strong><span>Words</span></div>
+          <div class="stat"><strong id="charCount">0</strong><span>Characters</span></div>
+          <div class="stat"><strong id="readTime">0s</strong><span>Read time</span></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Color Picker &amp; Converter</h2>
+        <p class="desc">Pick a color and copy its HEX or RGB code in one click.</p>
+        <div class="color-row">
+          <input type="color" id="colorPicker" value="#2563eb" aria-label="Choose a color" />
+          <div class="swatch-preview" id="swatchPreview">#2563EB</div>
+        </div>
+        <div class="copy-list">
+          <div class="copy-item">
+            <span id="hexValue">#2563EB</span>
+            <button class="mini-btn" data-copy="hexValue" type="button">Copy</button>
+          </div>
+          <div class="copy-item">
+            <span id="rgbValue">rgb(37, 99, 235)</span>
+            <button class="mini-btn" data-copy="rgbValue" type="button">Copy</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Published by <a href="https://github.com/seanhoth-lgtm" target="_blank" rel="noopener">seanhoth-lgtm</a>
+      &middot;
+      <a href="https://github.com/seanhoth-lgtm/github-pages-demo" target="_blank" rel="noopener">View Source on GitHub</a>
+    </footer>
+  </div>
+
+  <script>
+    // Theme toggle
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("demo-theme") || "light";
+    const applyTheme = (theme) => {
+      root.setAttribute("data-theme", theme);
+      themeBtn.textContent = theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode";
+      localStorage.setItem("demo-theme", theme);
+    };
+    applyTheme(savedTheme);
+    themeBtn.addEventListener("click", () => {
+      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    // Word counter
+    const textInput = document.getElementById("textInput");
+    const wordCount = document.getElementById("wordCount");
+    const charCount = document.getElementById("charCount");
+    const readTime = document.getElementById("readTime");
+
+    const updateTextStats = () => {
+      const text = textInput.value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      const chars = textInput.value.length;
+      const seconds = Math.ceil((words / 200) * 60);
+      wordCount.textContent = words;
+      charCount.textContent = chars;
+      readTime.textContent = seconds < 60 ? `${seconds}s` : `${Math.ceil(seconds / 60)}m`;
+    };
+    textInput.addEventListener("input", updateTextStats);
+    updateTextStats();
+
+    // Color picker
+    const colorPicker = document.getElementById("colorPicker");
+    const swatchPreview = document.getElementById("swatchPreview");
+    const hexValue = document.getElementById("hexValue");
+    const rgbValue = document.getElementById("rgbValue");
+
+    const updateColor = (hex) => {
+      const upper = hex.toUpperCase();
+      const r = parseInt(upper.slice(1, 3), 16);
+      const g = parseInt(upper.slice(3, 5), 16);
+      const b = parseInt(upper.slice(5, 7), 16);
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+
+      swatchPreview.style.background = upper;
+      swatchPreview.style.color = luminance > 0.58 ? "#0f172a" : "#ffffff";
+      swatchPreview.textContent = upper;
+      hexValue.textContent = upper;
+      rgbValue.textContent = `rgb(${r}, ${g}, ${b})`;
+    };
+    colorPicker.addEventListener("input", (e) => updateColor(e.target.value));
+    updateColor(colorPicker.value);
+
+    // Copy buttons
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const target = document.getElementById(btn.getAttribute("data-copy"));
+        try {
+          await navigator.clipboard.writeText(target.textContent);
+          const original = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(() => (btn.textContent = original), 1200);
+        } catch {
+          btn.textContent = "Error";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
